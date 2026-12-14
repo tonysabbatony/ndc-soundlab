@@ -1,0 +1,25 @@
+# NDC SoundLab v16.0
+
+Browser FM synthesis laboratory, published as a static application on GitHub Pages.
+
+**Open the application:** https://tonysabbatony.github.io/ndc-soundlab/
+
+The release is based on `NDC-Lab-v16-0-Library-Path.zip`. It retains the v15.6 interface, six-operator editing, 32 algorithms, all bundled generator families including Reference Engine, FM Worlds and FM Hybrid, Dexed/WASM playback, MIDI controls, SysEx import/export, and Library Path, Import and Backup controls. The document title identifies v16.0.
+
+## Personal presets
+
+No personal preset exports, browser storage, backups, or selected library folders are part of this repository. Bundled generator reference templates are application assets. Imported and generated personal presets stay in the browser's localStorage and, when explicitly connected, the user's chosen Library Path folder. There is no preset upload endpoint or cloud library synchronization.
+
+Browser storage belongs to an origin. Presets saved in an older local copy will not automatically appear on the GitHub Pages origin. Keep the old copy, use **Backup** there, then **Import** the backup into this HTTPS application. Import merges presets without clearing the current library.
+
+Use Chrome or Edge for **Library Path**. Select the folder and grant access when the browser asks. Reselect it after reopening the application. New saves also write separate JSON and SYX files into the selected folder. Browsers without folder access can use Import and Backup. Do not select this repository directory as your personal library folder.
+
+## Hosting and development
+
+No build step, CDN, or server application is required. GitHub Pages serves the root of `main`; `.nojekyll` keeps the files unchanged. All scripts, styles, template data, and WASM are local relative assets, so the project works under `/ndc-soundlab/`.
+
+For local development, serve this directory over localhost. HTTPS or localhost is required for browser features such as folder access and Web MIDI. MIDI and audio input require compatible hardware and browser permissions. Audio playback starts after a user gesture.
+
+## Licenses
+
+See [COPYING.txt](COPYING.txt), [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt), and the license files under `vendor/`. Corresponding Dexed core and wrapper sources are included under `vendor/dexed-source/`.
