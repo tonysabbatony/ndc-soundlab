@@ -1,4 +1,4 @@
-# NDC SoundLab v16.0
+# NDC SoundLab v16.1
 
 Browser FM synthesis laboratory, published as a static application on GitHub Pages.
 
@@ -23,3 +23,7 @@ For local development, serve this directory over localhost. HTTPS or localhost i
 ## Licenses
 
 See [COPYING.txt](COPYING.txt), [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt), and the license files under `vendor/`. Corresponding Dexed core and wrapper sources are included under `vendor/dexed-source/`.
+
+## v16.1 workspace update
+
+Drag the divider between the analysis columns or rows to resize the four graph panels. Each panel scrolls independently so controls remain reachable. Split proportions persist locally; double-click a divider or press Enter while it is focused to reset it to equal proportions. Arrow keys move a focused divider; Home/End select its limits. On smaller screens the page scrolls normally. The inactive duplicate info button beside Live has been removed. Synthesis engines and personal preset storage are unchanged.
