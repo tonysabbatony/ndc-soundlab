@@ -2,7 +2,7 @@
 
 Browser FM synthesis laboratory, published as a static application on GitHub Pages.
 
-This repository is private. GitHub Pages is currently unavailable for this private repository on the account's plan. No live application URL has been deployed.
+**Open the application:** https://tonysabbatony.github.io/ndc-soundlab/
 
 The release is based on `NDC-Lab-v16-0-Library-Path.zip`. It retains the v15.6 interface, six-operator editing, 32 algorithms, all bundled generator families including Reference Engine, FM Worlds and FM Hybrid, Dexed/WASM playback, MIDI controls, SysEx import/export, and Library Path, Import and Backup controls. The document title identifies v16.0.
 
@@ -16,7 +16,7 @@ Use Chrome or Edge for **Library Path**. Select the folder and grant access when
 
 ## Hosting and development
 
-No build step, CDN, or server application is required. When Pages is available, configure it to serve the root of `main`; `.nojekyll` keeps the files unchanged. All scripts, styles, template data, and WASM are local relative assets, so the project works under `/ndc-soundlab/`.
+No build step, CDN, or server application is required. GitHub Pages serves the root of `main`; `.nojekyll` keeps the files unchanged. All scripts, styles, template data, and WASM are local relative assets, so the project works under `/ndc-soundlab/`.
 
 For local development, serve this directory over localhost. HTTPS or localhost is required for browser features such as folder access and Web MIDI. MIDI and audio input require compatible hardware and browser permissions. Audio playback starts after a user gesture.
 
