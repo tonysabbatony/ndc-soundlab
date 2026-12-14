@@ -1,0 +1,18 @@
+#synthesis .ndc-envelope-point { cursor:move; touch-action:none; outline:none; }
+#synthesis .ndc-envelope-hit { fill:transparent; pointer-events:all; }
+#synthesis .ndc-envelope-dot { fill:#c5b28d; stroke:#171516; stroke-width:2; }
+#synthesis .ndc-envelope-number { fill:#171516; font: bold 9px sans-serif; pointer-events:none; }
+#synthesis .ndc-envelope-point:hover .ndc-envelope-dot,
+#synthesis .ndc-envelope-point:focus .ndc-envelope-dot { fill:#a6d6ce; stroke:#eee0cc; stroke-width:3; }
+#synthesis #eg-chart,#synthesis #pitch-chart { touch-action:none; }
+#synthesis .ndc-envelope-help { font-size:11px; color:#c8bba8; margin:4px 0!important; line-height:1.5; }
+#synthesis .ndc-envelope-readout { font:11px monospace; color:#a6d6ce; margin:4px 0!important; min-height:15px; }
+#synthesis .ndc-envelope-precise { margin:5px 0 0; border-top:1px solid #554a48; padding-top:6px; }
+#synthesis .ndc-envelope-precise summary { font-size:11px; cursor:pointer; padding:5px 0; }
+#synthesis .ndc-envelope-precise:not([open]) > .knob-grid { display:none!important; }
+#synthesis .ndc-envelope-precise[open] > .knob-grid { display:grid!important; margin:8px 0!important; }
+#synthesis .ndc-envelope-precise .dial { pointer-events:auto!important; cursor:ns-resize; touch-action:none; }
+@media(min-width:1101px){
+ #synthesis .analysis-panel[data-analyzer="eg-chart"] .chart,
+ #synthesis .analysis-panel[data-analyzer="pitch-chart"] .chart { height:clamp(170px,20vh,230px)!important; min-height:170px!important; max-height:230px!important; }
+}

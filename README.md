@@ -1,4 +1,4 @@
-# NDC SoundLab v16.3
+# NDC SoundLab v16.4
 
 Browser FM synthesis laboratory, published as a static application on GitHub Pages.
 
@@ -39,3 +39,9 @@ R randomizes within the selected direction even while its dropdown has focus. Te
 The active menu is now Electric Piano, Drone and Dream Pad. Electric Piano retains the reference-template engine. Drone and Dream Pad have separate six-operator FM foundations: slow sustained layers for Drone, a softer attack and decaying body for Dream Pad. Their browser auditions allow a longer note hold.
 
 Character combines the wider v16.0 palette with stable edits of the current foundation: Brightness, Texture, Warmth, Metal, Complexity, Hit, Attack, Duration, Release, Detune, Motion and Evolution. The midpoint 50 reproduces the foundation. The controls change FM depth, modulator ratios, feedback, operator envelopes, layer balance, detune and LFO. They do not reroll the seed while moving a slider. R makes a new foundation in the same family and retains Character settings; changing family resets them. Variation remains separate. Locks, Library Path, personal library storage and resizable analysis panels are retained. Historical templates remain internal assets for future development.
+
+## v16.4 envelope editing and generation spread
+
+EG and Pitch EG now expose four numbered draggable stage points. Horizontal motion edits the stage Rate; vertical motion edits Level. Arrow keys provide fine steps, with Shift for steps of ten. All four stages remain visible in a schematic time layout, regardless of audition note hold. L4 is both the initial and final level in the DX7 envelope. The time axis is a schematic editing aid, not calibrated DX7 seconds. Original Rate/Level controls are preserved under Precise Parameters, with robust pointer-drag handling for their dials.
+
+Generation Spread is now a percentage from 0 to 100. At 0, repeated R produces the same voice foundation (with a new patch name). Low settings constrain both topology/template selection and parameter jitter. High settings broaden FM algorithms, modulator frequency ratios, envelope shapes, layer balance, feedback and LFO within the selected family. Electric Piano also varies its reference-template selection and strike coloration. Character settings and family selection are preserved on R.

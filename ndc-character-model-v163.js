@@ -18,29 +18,53 @@ function createNDCCharacter163({init,carriers,setRatio}) {
     return voice;
   }
   function generate(category,current,locks={},rng=Math.random,variety=40) {
-    const voice=init(),dream=category==='dream_pad',spread=Math.max(0,Math.min(1,variety/99));
+    const voice=init(),dream=category==='dream_pad',spread=Math.max(0,Math.min(1,variety/100));
     const jitter=span=>(rng()*2-1)*span*spread;
-    const pool=dream?[5,6,19,20]:[5,6,7,19];
-    voice.alg=locks.algorithm?current.alg:pool[Math.min(pool.length-1,Math.floor(rng()*pool.length))];
+    const pool=dream?[5,6,19,20,21,28,7,14]:[5,6,7,19,20,21,14,18];
+    voice.alg=locks.algorithm?current.alg:spread===0?pool[0]:pool[Math.min(pool.length-1,Math.floor(rng()*Math.max(1,Math.ceil(pool.length*spread))))];
     const cs=new Set(carriers(voice.alg));let c=0,m=0;
     voice.ops.forEach(op=>{
       op.on=true;const carrier=cs.has(op.n),index=carrier?c++:m++;
       setRatio(op,carrier?(dream&&index===2?2:1):(dream?[1,2,3,2,4,1]:[1,.5,2,1,3,2])[index]);
-      op.level=carrier?clamp(94+jitter(3)):clamp((dream?43:48)-index*4+jitter(9));
+      if(!carrier&&rng()<spread*spread){
+        const ratios=dream?[.5,1,1.5,2,2.76,3,4,5.5,7]:[.5,1,1.33,2,2.5,3,4,5,7,9];
+        const target=ratios[Math.min(ratios.length-1,Math.floor(rng()*ratios.length))];
+        setRatio(op,target*(1+jitter(.08)));
+      }
+      op.level=carrier?clamp(94+jitter(5)):clamp((dream?43:48)-index*4+jitter(27));
       op.detune=clamp(7+[-2,2,-1,1,-2,2][op.n-1]*(dream?1:.5)+jitter(1),0,14);
       if(carrier){
-        op.r=[clamp((dream?49:37)+jitter(7)),clamp(42+jitter(6)),clamp(27+jitter(5)),clamp((dream?43:34)+jitter(5))];
-        op.l=[99,dream?90:96,dream?78:94,0];
+        op.r=[clamp((dream?49:37)+jitter(19)),clamp(42+jitter(18)),clamp(27+jitter(16)),clamp((dream?43:34)+jitter(17))];
+        op.l=[99,clamp((dream?90:96)+jitter(12)),clamp((dream?78:94)+jitter(24)),0];
       }else{
-        op.r=[clamp((dream?56:43)+jitter(8)),clamp(48+jitter(10)),clamp(34+jitter(8)),clamp(45+jitter(7))];
-        op.l=[clamp(85+jitter(10)),clamp((dream?64:76)+jitter(12)),clamp((dream?45:68)+jitter(10)),0];
+        op.r=[clamp((dream?56:43)+jitter(25)),clamp(48+jitter(29)),clamp(34+jitter(25)),clamp(45+jitter(23))];
+        op.l=[clamp(85+jitter(18)),clamp((dream?64:76)+jitter(30)),clamp((dream?45:68)+jitter(32)),0];
       }
       op.ams=carrier?0:1;op.kvs=dream?1:0;
     });
-    voice.feedback=dream?0:1;voice.osync=0;voice.transpose=24;
-    voice.lfoSpeed=clamp((dream?20:12)+jitter(6));voice.lfoDelay=dream?35:18;
-    voice.amd=dream?9:15;voice.pmd=dream?3:2;voice.pms=1;voice.lfoSync=0;
+    voice.feedback=clamp((dream?0:1)+jitter(3),0,5);voice.osync=0;voice.transpose=24;
+    voice.lfoSpeed=clamp((dream?20:12)+jitter(17));voice.lfoDelay=clamp((dream?35:18)+jitter(20));
+    voice.amd=clamp((dream?9:15)+jitter(24));voice.pmd=clamp((dream?3:2)+jitter(4),0,7);voice.pms=1;voice.lfoSync=0;
+    if(spread>.7&&rng()<spread*.5)voice.lfoWave=[0,4,5][Math.floor(rng()*3)];
     return preserve(voice,current,locks);
+  }
+  function diversifyElectric(voice,current,locks={},rng=Math.random,variety=40){
+    const v=copy(voice),spread=Math.max(0,Math.min(1,variety/100)),wide=spread*spread;
+    const cs=new Set(carriers(v.alg));
+    v.ops.forEach((op,i)=>{
+      if(!cs.has(op.n)){
+        if(wide>0&&!op.mode){const ratio=(op.coarse||.5)*(1+op.fine/100);setRatio(op,Math.max(.5,Math.min(31.99,ratio*(1+(rng()*2-1)*wide*.65))));}
+        op.level=clamp(op.level+(rng()*2-1)*wide*24);
+        op.r[1]=clamp(op.r[1]+(rng()*2-1)*wide*24);
+        op.l[1]=clamp(op.l[1]+(rng()*2-1)*wide*25);
+      }else{
+        op.r[0]=Math.max(85,op.r[0]);
+        op.l[2]=Math.min(35,op.l[2]);
+        op.r[3]=clamp(op.r[3]+(rng()*2-1)*wide*20);
+      }
+    });
+    v.feedback=clamp(v.feedback+(rng()*2-1)*wide*3,0,7);
+    return preserve(v,current,locks);
   }
   function transform(baseline,values,current=baseline,locks={}) {
     const voice=copy(baseline),a=key=>(Math.max(0,Math.min(100,Number(values[key]??50)))-50)/50;
@@ -77,6 +101,6 @@ function createNDCCharacter163({init,carriers,setRatio}) {
     if(locks.movement)voice.feedback=current.feedback;
     return preserve(voice,current,locks);
   }
-  return {generate,transform};
+  return {generate,transform,diversifyElectric};
 }
 if(typeof module==='object'&&module.exports)module.exports=createNDCCharacter163;

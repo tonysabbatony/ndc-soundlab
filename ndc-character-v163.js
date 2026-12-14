@@ -50,10 +50,10 @@
     const generation=document.createElement('div');generation.className='ndc-generation-controls';
     const variationLabel=document.createElement('label');variationLabel.className='ndc-character-field';
     const variationTitle=document.createElement('span');variationTitle.textContent='Разброс новых звуков';
-    const variationValue=document.createElement('output');variationValue.textContent='40';variationTitle.append(variationValue);
-    const variation=document.createElement('input');variation.id='ndc-generation-variety';variation.type='range';variation.min='0';variation.max='99';variation.value='40';variation.setAttribute('aria-label','Разброс новых звуков');variation.title='Влияет на следующий Randomize. Текущий звук не меняется.';
-    variation.addEventListener('input',()=>variationValue.textContent=variation.value);
-    variationLabel.append(variationTitle,variation);
+    const variationValue=document.createElement('output');variationValue.textContent='40%';variationTitle.append(variationValue);
+    const variation=document.createElement('input');variation.id='ndc-generation-variety';variation.type='range';variation.min='0';variation.max='100';variation.value='40';variation.setAttribute('aria-label','Разброс новых звуков');variation.title='0% — одна основа, 100% — разные тембры внутри группы. Влияет на следующий Randomize.';
+    variation.addEventListener('input',()=>variationValue.textContent=variation.value+'%');
+    const variationHint=document.createElement('small');variationHint.textContent='Похожие ↔ разные внутри группы';variationLabel.append(variationTitle,variation,variationHint);
     const reset=document.createElement('button');reset.type='button';reset.textContent='Сброс Character';reset.id='ndc-character-reset';
     reset.onclick=()=>{pushUndo();resetValues();applyCharacter();};generation.append(variationLabel,reset);rack.append(generation);
     let baseline=structuredClone(patch),lastHash=JSON.stringify(patch),applying=false;
@@ -82,11 +82,14 @@
     generateCharacter=function(fresh=true){
       const category=direction.value;
       hiddenDirection.value=category;
-      const config={...profiles.electric_piano,category,variety:Number(variation.value)};
+      const percent=Number(variation.value),spread=percent/100;
+      const config={...profiles.electric_piano,category,variety:percent*.99};
       const old=structuredClone(patch);
       if(fresh){morphSeed=(Math.random()*0xffffffff)>>>0;pushUndo();}
-      const rng=seeded(morphSeed),locked=locks();
-      const voice=category==='electric_piano'?randomVoice(old,config,locked,rng):model.generate(category,old,locked,rng,Number(variation.value));
+      const rng=seeded(morphSeed),anchor=seeded(0x45fabc12),locked=locks();
+      // Narrow the reference-template choice as well as parameter jitter at low spread.
+      const templateRng=()=>anchor()*(1-spread)+rng()*spread;
+      const voice=category==='electric_piano'?model.diversifyElectric(randomVoice(old,config,locked,templateRng),old,locked,rng,percent):model.generate(category,old,locked,rng,percent);
       if(category!=='electric_piano')voice.name=('R'+String(++randomCounter).padStart(3,'0')+' '+(category==='drone'?'DRONE':'DREAM')).slice(0,10);
       if(!fresh){voice.name=old.name;randomCounter--;}
       stopPlayback();baseline=structuredClone(voice);currentRecipe=null;
