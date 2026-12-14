@@ -4,7 +4,7 @@ Browser FM synthesis laboratory, published as a static application on GitHub Pag
 
 **Open the application:** https://tonysabbatony.github.io/ndc-soundlab/
 
-The release is based on `NDC-Lab-v16-0-Library-Path.zip`. It retains the v15.6 interface, six-operator editing, 32 algorithms, all bundled generator families including Reference Engine, FM Worlds and FM Hybrid, Dexed/WASM playback, MIDI controls, SysEx import/export, and Library Path, Import and Backup controls. The document title identifies v16.0.
+The current release is **v17.0**, with 40 sound directions and a new aggregate-based FM randomizer. It retains the v15.6 interface, six-operator editing, 32 algorithms, historical generator engines, Dexed/WASM playback, MIDI controls, SysEx import/export, and Library Path, Import and Backup controls. Release notes below describe the earlier versions in chronological order.
 
 ## Personal presets
 
@@ -45,3 +45,15 @@ Character combines the wider v16.0 palette with stable edits of the current foun
 EG and Pitch EG now expose four numbered draggable stage points. Horizontal motion edits the stage Rate; vertical motion edits Level. Arrow keys provide fine steps, with Shift for steps of ten. All four stages remain visible in a schematic time layout, regardless of audition note hold. L4 is both the initial and final level in the DX7 envelope. The time axis is a schematic editing aid, not calibrated DX7 seconds. Original Rate/Level controls are preserved under Precise Parameters, with robust pointer-drag handling for their dials.
 
 Generation Spread is now a percentage from 0 to 100. At 0, repeated R produces the same voice foundation (with a new patch name). Low settings constrain both topology/template selection and parameter jitter. High settings broaden FM algorithms, modulator frequency ratios, envelope shapes, layer balance, feedback and LFO within the selected family. Electric Piano also varies its reference-template selection and strike coloration. Character settings and family selection are preserved on R.
+
+## v17.0 library-informed generation
+
+The active direction menu has 40 choices, organized into Cinematic, Pads, Orchestral, Keys, Acoustic FM, Synth, Percussive, Textures and Nature. Dream Pads is the initial direction. Cinematic Strings, Noir Strings, Cinematic Brass, Deep Drones, Metallic Drones, Ambient Textures and Sci-Fi are directly accessible. Bass directions remain excluded.
+
+A local parameter analysis examined 3,971 candidate bank files, extracting 114,238 valid voice occurrences and 27,905 distinct parameter sets after removing names from the duplicate comparison. Seventeen files contained no usable complete DX7 voices. Invalid or unsupported records were excluded. This was a structural analysis, not a listening review of every preset. Family labels use name/folder evidence and parameter features; cinematic families are deliberately derived subsets. Families overlap, so their counts must not be added together. They are 40 practical musical directions, not a claim that the archive has exactly 40 objectively separate clusters.
+
+Only coarse distributions are included in `ndc-archive-stats-v170.js`: family counts, algorithm/ratio histograms and rounded 10th/50th/90th percentiles for carrier/modulator envelopes, levels, detune and global movement. Each family has up to four statistical profiles with at least 24 distinct source voices per profile. No new source patch vectors, source names, archive paths or archive files are published. Historical reference assets from earlier releases remain unchanged.
+
+The new generator synthesizes independent parameter combinations from those distributions. It samples different profiles and FM topologies, preserves a pitched root carrier, applies family-specific envelope constraints and controls stacked modulation depth. Spread narrows or broadens both discrete choices and continuous parameters: 0% repeats a foundation, low values produce relatives, 100% explores widely within the chosen direction. Results are new procedural voices, not recalled library presets. Character edits remain deterministic and persist across R. Existing locks, four-point envelope editing, resizable panels and personal library behavior are retained. The initial patch is generated without automatically playing sound or saving it to the personal library.
+
+Validation covered 7,200 generated voices across all 40 directions and five spread settings, deterministic seeds, all parameter locks, increasing parameter diversity, and no exact matches to the analyzed source parameter sets. Another 104 renders through the shipped Dexed/WASM engine checked audible finite signals for every direction and audible Character changes for the primary families. These checks do not replace musical listening and refinement of individual directions.

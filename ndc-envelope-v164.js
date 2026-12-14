@@ -2,7 +2,7 @@
 (() => {
   const ready=fn=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',fn,{once:true}):fn();
   ready(()=>{
-    document.title='NDC SoundLab v16.4';
+    document.title='NDC SoundLab v'+(window.NDCArchiveStats?.version||'16.4');
     const model=NDCEnvelope164;
     const stages=['Атака','Спад','Удержание','Отпускание'];
     let drag=null;

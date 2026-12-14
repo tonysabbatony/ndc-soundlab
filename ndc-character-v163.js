@@ -6,12 +6,18 @@
     const direction=document.getElementById('synth-category');
     const hiddenDirection=document.getElementById('random-category');
     if(!rack || !direction || !hiddenDirection)return;
-    document.title='NDC SoundLab v16.3';
+    document.title='NDC SoundLab v17.0';
     const model=createNDCCharacter163({init,carriers,setRatio:setFamilyRatio});
+    const generator=window.ndcArchiveGenerator=createNDCArchiveGenerator170({stats:window.NDCArchiveStats,init,carriers,setRatio:setFamilyRatio});
     for(const select of [direction,hiddenDirection]){
-      select.replaceChildren(new Option('Electric Piano','electric_piano'),new Option('Drone','drone'),new Option('Dream Pad','dream_pad'));
+      select.replaceChildren();
+      for(const section of ['Cinematic','Pads','Orchestral','Keys','Acoustic FM','Synth','Percussive','Textures','Nature']){
+        const optgroup=document.createElement('optgroup');optgroup.label=section;
+        for(const group of generator.groups.filter(g=>g.section===section))optgroup.append(new Option(group.label,group.id));
+        select.append(optgroup);
+      }
     }
-    direction.value=hiddenDirection.value='electric_piano';
+    direction.value=hiddenDirection.value='dream_pad';
     // Keep legacy controls for the existing sync/render code, outside the visible panel.
     const legacy=document.createElement('div');legacy.hidden=true;legacy.className='ndc-legacy-character';
     for(const element of rack.querySelectorAll(':scope > .character-knobs, :scope > .ndc-extra-macros'))legacy.append(element);
@@ -82,16 +88,12 @@
     generateCharacter=function(fresh=true){
       const category=direction.value;
       hiddenDirection.value=category;
-      const percent=Number(variation.value),spread=percent/100;
-      const config={...profiles.electric_piano,category,variety:percent*.99};
+      const percent=Number(variation.value);
       const old=structuredClone(patch);
       if(fresh){morphSeed=(Math.random()*0xffffffff)>>>0;pushUndo();}
-      const rng=seeded(morphSeed),anchor=seeded(0x45fabc12),locked=locks();
-      // Narrow the reference-template choice as well as parameter jitter at low spread.
-      const templateRng=()=>anchor()*(1-spread)+rng()*spread;
-      const voice=category==='electric_piano'?model.diversifyElectric(randomVoice(old,config,locked,templateRng),old,locked,rng,percent):model.generate(category,old,locked,rng,percent);
-      if(category!=='electric_piano')voice.name=('R'+String(++randomCounter).padStart(3,'0')+' '+(category==='drone'?'DRONE':'DREAM')).slice(0,10);
-      if(!fresh){voice.name=old.name;randomCounter--;}
+      const rng=seeded(morphSeed),locked=locks();
+      const voice=generator.generate(category,old,locked,rng,percent);
+      voice.name=fresh?('R'+String(++randomCounter).padStart(3,'0')+' '+direction.selectedOptions[0].textContent.toUpperCase()).slice(0,10):old.name;
       stopPlayback();baseline=structuredClone(voice);currentRecipe=null;
       document.getElementById('recipe-work').hidden=true;
       document.getElementById('patch-title').textContent=voice.name;
@@ -117,5 +119,6 @@
     rack.addEventListener('change',updateLocks);
     document.getElementById('synthesis-randomize').setAttribute('aria-keyshortcuts','R');
     syncCharacter();updateLocks();
+    if(patch.name==='01 SINE')generateCharacter(true);
   });
 })();
