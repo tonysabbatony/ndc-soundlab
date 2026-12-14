@@ -1,0 +1,29 @@
+NDC LAB source distribution — GPL-3.0.
+This distribution includes the corresponding unminified HTML/CSS/JavaScript source.
+No build step or external runtime dependency is required for the static application.
+
+Synthmata Volca FM randomizer
+Author: Oscillator Sink / synthmata contributors
+Source: https://github.com/synthmata/synthmata.github.io
+File: script/volcaFmRandomizer.js
+License: GNU General Public License v3.0; full text in COPYING.txt.
+Adaptations: isolated factory with injectable randomness; DOM/SysEx adapter;
+NDC locks and carrier Output Level 99 applied after generation.
+Init parameter data and descriptive defaults follow Synthmata's volca-fm editor.
+Retrieved 2026-11-19 from https://synthmata.com/.
+
+All required application source files are included alongside index.html.
+
+2026-11-19 update: the active randomizer is now the original NDC family-template
+generator in family-generator-v13.js. The Synthmata factory is not loaded by
+index.html; its previous source and license remain in this source distribution.
+
+2026-11-19: Browser audio uses Dexed's Apache-2.0 MSFA FM core.
+Core copyright: Google Inc. / Pascal Gauthier; see vendor/DEXED-APACHE-2.0.txt.
+WASM wrapper and generated loader: mosynthkey/volcafm2-tools, MIT;
+see vendor/DEXED-WRAPPER-MIT.txt. Loader adjusted for offline use and embedded WASM.
+Dexed source revision: 2e182b3db85c09083ab13c8b9b00565ce7d9ff85.
+Source: https://github.com/asb2m10/dexed/tree/2e182b3db85c09083ab13c8b9b00565ce7d9ff85/Source/msfa
+Wrapper source: https://github.com/mosynthkey/volcafm2-tools/tree/main/native/dexed-preview
+Included core and wrapper source: vendor/dexed-source/. No JUCE/plugin host is linked.
+NDC integration: renderDexed14 and play/monitor handling in dexed-audio-v14.js.

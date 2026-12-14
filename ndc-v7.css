@@ -1,0 +1,17 @@
+#synthesis [hidden]{display:none!important}
+#synthesis .command-bar{display:flex;flex-wrap:wrap;align-items:end;gap:6px;padding:9px;margin-bottom:4px;background:#05090b;min-width:0}
+#synthesis .command-bar .field,#synthesis .command-bar .top-patch-name{margin:0;width:auto;font-size:9px;flex:0 0 auto;order:0}
+#synthesis .command-bar input,#synthesis .command-bar select{height:29px;min-height:29px;padding:3px 6px;font-size:11px}
+#synthesis .command-bar .top-patch-name{width:154px}
+#synthesis .command-bar .top-patch-name input{font-size:14px!important;height:29px}
+#synthesis .command-bar #midi-output{width:154px}#synthesis .command-bar #midi-model{width:111px}#synthesis .command-bar #midi-channel{width:54px}
+#synthesis .command-bar button,#synthesis .command-bar .file-btn{height:29px;white-space:nowrap;padding:4px 7px;font-size:10px;display:inline-flex;align-items:center;justify-content:center}
+#synthesis .command-bar #quick-presets{width:145px}#synthesis .command-bar .live-button{height:29px;min-width:49px;font-size:11px}
+#synthesis .command-status{display:flex;flex-wrap:wrap;gap:3px 15px;margin:0 4px 8px;color:#b5b0a3}
+#synthesis .command-status p,#synthesis .command-status #file-status{font-size:9px;margin:0}
+#synthesis .operator-screen{margin-bottom:10px}#synthesis .operator-screen .display{width:100%;min-width:0;box-sizing:border-box;margin:6px 0 0;padding:5px 9px}
+.operator-level-badge{border:1px solid #e5dac8;border-radius:5px;padding:9px;background:#131719}.operator-level-badge>span{display:block;font-size:10px;color:#e5dac8}.operator-level-badge>strong{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-top:5px;color:#e5dac8}.operator-level-badge b{font-size:25px;color:#e5dac8}
+@media(max-width:850px){#synthesis .operator-screen{grid-column:1/-1}#synthesis .command-bar{gap:7px}#synthesis .command-bar .top-patch-name{max-width:100%}}
+
+.note-monitor{padding:9px;border:1px solid #303332;background:#05090b;border-radius:5px;margin:0 0 10px}.note-monitor>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px}.note-monitor span{font-size:10px;color:#b5b0a3}.note-monitor strong{font-size:26px;color:#b5b0a3}.note-monitor small{font-size:9px;display:block;color:#b5b0a3;grid-column:1/-1}.note-monitor label{display:block;font-size:9px;margin:7px 0}.note-monitor select{width:100%;font-size:10px;padding:4px}.note-active strong{color:#e5dac8}.note-active{border-color:#e5dac8}
+

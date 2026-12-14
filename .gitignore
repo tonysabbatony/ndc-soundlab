@@ -1,0 +1,15 @@
+# Personal library files must never be published.
+*.syx
+*.json
+!/recipes.json
+!/ndc-voice-templates-v157.json
+!/ndc-worlds-templates-v158.json
+library/
+presets/
+user-presets/
+backups/
+node_modules/
+.env*
+*.log
+.DS_Store
+Thumbs.db

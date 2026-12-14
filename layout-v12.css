@@ -1,0 +1,25 @@
+/* Wide layout: the right rail starts alongside the command bar. */
+@media(min-width:1101px){
+ #synthesis.active{display:grid;grid-template-columns:350px minmax(0,1fr) 300px;grid-template-rows:auto auto 1fr;column-gap:12px;align-items:start}
+ #synthesis>.command-bar{grid-column:1/3;grid-row:1}
+ #synthesis>.command-status{grid-column:1/3;grid-row:2;min-height:0}
+ #synthesis>.instrument-rack{display:contents}
+ #synthesis .algorithm-rack{grid-column:1;grid-row:3;align-self:stretch}
+ #synthesis .parameter-rack{grid-column:2;grid-row:3;min-width:0}
+ #synthesis #synth-character{grid-column:3;grid-row:1/4;min-width:0}
+ #synthesis .analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #synthesis .selected-operator{display:block}
+ #synthesis .selected-operator .global-parameters{margin-top:8px;padding:9px 0 0;border-left:0;border-top:1px solid #554a48}
+ #synthesis .selected-controls .basic-grid{justify-content:flex-start;flex-wrap:wrap}
+ #synthesis .global-parameters .basic-grid{justify-content:flex-start;flex-wrap:wrap;gap:9px}
+ #synthesis .op-mini svg{height:48px}#synthesis .op-mini p{font-size:10px}#synthesis .op-mini-title{font-size:11px}#synthesis .op-mini>div button{font-size:10px!important;padding:4px 7px!important}
+ #synthesis .algorithm-rack #routing svg{max-height:270px!important}
+}
+@media(min-width:2300px){#synthesis.active{grid-template-columns:430px minmax(0,1fr) 340px}#synthesis .op-mini svg{height:58px}}
+@media(min-width:1101px) and (max-width:1540px){#synthesis.active{grid-template-columns:290px minmax(0,1fr) 275px}#synthesis .knob-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#synthesis .scale-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.source-attribution{font-size:10px}.source-attribution a{color:#a6d6ce}
+@media(min-width:1750px){#synthesis .selected-operator{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(330px,1fr);gap:5px 16px}#synthesis .selected-heading{grid-column:1/-1}#synthesis .selected-controls{grid-column:1;grid-row:2}#synthesis .selected-operator .global-parameters{grid-column:2;grid-row:2;border-top:0;border-left:1px solid #554a48;padding:0 0 0 14px;margin:0}#synthesis .knob-grid{grid-template-columns:repeat(8,minmax(0,1fr))}#synthesis .scale-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+#synthesis .block-restore{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;background:transparent;color:#c5b28d;border:1px solid #776761;border-radius:4px;flex:0 0 auto}#synthesis .block-restore:hover{background:#403638;color:#e5dac8}#synthesis .selected-heading>.block-restore{margin-left:auto}#synthesis .analysis-panel .section-heading{gap:8px}#synthesis .analysis-panel .section-heading>span{margin-left:auto}#synth-character>h2{display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+#routing g.operator-muted{opacity:.35}#synthesis .op-mini.operator-muted{background:#211f20;border-color:#514647}#synthesis .op-mini.operator-muted .op-mini-title,#synthesis .op-mini.operator-muted svg,#synthesis .op-mini.operator-muted p{opacity:.35}#synthesis .op-mini.operator-muted.chosen{border-color:#a6d6ce;box-shadow:inset 0 0 0 1px #a6d6ce30}#synthesis .op-mini.operator-muted:hover{border-color:#b5aaa0}#synthesis .block-restore{width:29px;height:29px}

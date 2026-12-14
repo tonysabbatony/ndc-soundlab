@@ -1,0 +1,26 @@
+#synthesis .operator-level-badge{border-color:#a6d6ce;background:#10201c}#synthesis .operator-level-badge>span,#synthesis .operator-level-badge b{color:#a6d6ce}.eg-handle{fill:#c5b28d;stroke:#121112;stroke-width:2;cursor:move;touch-action:none}.eg-handle:hover,.eg-handle:focus{fill:#a6d6ce;stroke:#e5dac8}.note-active strong{color:#a6d6ce}.note-active{border-color:#a6d6ce}
+#synth-character .fixed-locks{background:transparent;border:0;border-top:1px solid #554a48;border-radius:0;padding:10px 0;margin:0}#synth-character .fixed-locks h3{font-size:11px;color:#c5b28d;margin:0 0 7px}.character-locks{display:flex;flex-wrap:wrap;gap:6px 10px}.character-locks label{font-size:10px}
+.scope-panel{margin-top:13px;padding-top:12px;border-top:1px solid #554a48}.scope-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.scope-heading h3{font-size:13px;color:#c5b28d;margin:0}.scope-panel canvas{display:block;width:100%;height:145px;border:1px solid #554a48;border-radius:4px;background:#121112}.scope-panel small{display:block;color:#b6b1a5;font-size:9px;margin-top:6px}.scope-heading button[aria-pressed=true]{background:#a6d6ce;color:#121112;border-color:#a6d6ce}
+
+:root,body,body.synthesis-mode{--bg:#121112;--panel:#292526;--text:#e5dac8;--muted:#b9aaa4;--green:#a6d6ce;--blue:#c5b28d;--yellow:#c5b28d;--line:#554a48}
+body,body.synthesis-mode,main,body.synthesis-mode main,footer{background:#121112}header,body.synthesis-mode header{background:#211d1e}
+#synthesis .command-bar,#synthesis .algorithm-rack,#synthesis .selected-operator,#synthesis .analysis-panel,#synth-character{background:#292526}
+#synthesis .control-dial,#synth-character .character-dial,#synthesis .knob .dial{background:radial-gradient(circle at 35% 30%,#c69aa4,#805b66);border-color:#b8929b;box-shadow:inset 0 0 0 3px #382d3240,0 2px 4px #0005}
+#synthesis .control-dial:after,#synth-character .character-dial:after,#synthesis .knob .dial:after{background:#f0d8d9}
+#synthesis .display{background:#0c1114;border-color:#554d47;color:#94c9df}#synthesis .display strong{color:#94c9df;text-shadow:0 0 8px #94c9df55}
+#synthesis .operator-level-badge{background:#252d2c;border-color:#a6d6ce}#synthesis .op-mini{background:#211f20}#synthesis .op-mini.chosen{background:#31403c;border-color:#a6d6ce;box-shadow:inset 0 0 0 1px #a6d6ce40}
+#synthesis .gold-button{background:#c5b28d;color:#211d1e;border-color:#c5b28d}#synthesis .primary,header nav button.active{background:#a6d6ce;color:#182523;border-color:#a6d6ce}
+#synthesis .scope-heading button[aria-pressed=true]{background:#a6d6ce;color:#182523}
+#synthesis .control-dial,#synth-character .character-dial,#synthesis .knob .dial{background:radial-gradient(circle at 35% 30%,#c69aa4,#805b66)!important;border-color:#b8929b!important}
+
+#synth-character>.scope-panel{margin:0 0 16px;padding:0 0 14px;border-top:0;border-bottom:1px solid #554a48}
+
+.scope-buttons{display:flex;align-items:center;gap:7px}#synthesis .hints-toggle{width:27px;height:27px;padding:0;border-radius:50%;font:italic bold 16px Georgia,serif}#synthesis .hints-toggle[aria-pressed=true]{background:#a6d6ce;border-color:#a6d6ce;color:#182523}
+
+#synthesis .command-bar #note-input{width:145px}#synth-character .scope-note{background:transparent;border:0;border-bottom:1px solid #554a48;padding:2px 0 8px;margin:0 0 8px}#synth-character .scope-note>div{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px}#synth-character .scope-note strong{font-size:22px}#synth-character .scope-note small{font-size:9px;margin:0 0 0 auto}
+
+#synth-character>.scope-panel{margin-bottom:8px;padding-bottom:8px}#synth-character>.character-actions{margin:8px 0 10px}#synth-character>.fixed-locks{margin-bottom:15px;padding-bottom:12px;border-bottom:1px solid #554a48}
+
+#synthesis .hints-toggle{display:inline-flex;align-items:center;justify-content:center;border-radius:4px;font:inherit;border-color:#776761;background:#302b2c}#synthesis .global-parameters{border:0;border-left:1px solid #554a48;border-radius:0;background:transparent;padding:0 0 0 14px}.brand{display:inline-flex;align-items:center;gap:7px}.ndc-logo{width:29px;height:29px;flex-shrink:0;color:#a6d6ce}
+
+.ndc-logo{color:#e5dac8}

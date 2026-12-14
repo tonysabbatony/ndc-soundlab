@@ -1,0 +1,12 @@
+/* v16.0 non-invasive controls; v15.6 layout geometry stays intact */
+#synthesis .ndc-alg-controls{display:flex;align-items:center;gap:4px;width:100%;min-width:0}
+#synthesis .ndc-alg-controls>select{flex:1;min-width:38px;max-width:100%}
+#synthesis .ndc-alg-nav{width:24px;min-width:24px;height:29px;padding:0!important;font-size:19px;line-height:1;flex:0 0 auto}
+#synthesis .command-bar .ndc-path-button,#synthesis .command-bar .ndc-path-aux{font-size:11px;padding:5px 7px!important;white-space:nowrap;min-width:0}
+#synthesis .command-bar .ndc-path-active{border-color:#50d9b0!important}
+#synthesis .ndc-library-status{display:block;position:relative;font-size:10px;line-height:1.2;color:#8da5b5;max-height:0;overflow:hidden}
+#synthesis .ndc-library-status:not(:empty){max-height:40px;padding:2px 6px}
+#synthesis .analysis-panel>.section-heading{display:flex!important;align-items:center!important;gap:5px;min-width:0}
+#synthesis .analysis-panel>.section-heading>h2{white-space:nowrap;margin-right:auto;min-width:0}
+#synthesis .analysis-panel>.section-heading>span{font-size:9px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:auto;text-align:right}
+#synthesis .analysis-panel>.section-heading>.block-restore{margin-left:3px!important;flex:0 0 auto;position:static!important}

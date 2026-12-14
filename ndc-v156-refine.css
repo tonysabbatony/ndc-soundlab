@@ -1,0 +1,97 @@
+
+/* NDC Lab v15.6 — UI refinements from feedback */
+@media (min-width:1101px){
+  /* Fill the red-marked analysis zone more proportionally. */
+  #synthesis .parameter-rack{
+    grid-template-rows:minmax(120px,auto) minmax(0,1fr)!important;
+    align-content:stretch!important;
+  }
+  #synthesis .analysis-grid{
+    height:100%!important;
+    min-height:0!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-rows:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;
+    align-items:stretch!important;
+  }
+  #synthesis .analysis-panel{
+    display:grid!important;
+    grid-template-rows:auto auto minmax(0,1fr) auto auto!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
+  #synthesis .analysis-panel .chart{
+    flex:initial!important;
+    height:auto!important;
+    min-height:120px!important;
+    max-height:none!important;
+    margin:4px 0 6px!important;
+  }
+  #synthesis .analysis-panel .chart svg{
+    height:100%!important;
+    max-height:none!important;
+  }
+  #synthesis .analysis-panel .knob-grid,
+  #synthesis .analysis-panel .scale-grid{
+    align-self:end;
+  }
+  #synthesis .analysis-panel .parameter-help{
+    margin-top:4px!important;
+  }
+
+  /* Make the routing / algorithm section more prominent. */
+  #synthesis .algorithm-rack #routing{
+    height:110px!important;
+    min-height:110px!important;
+    margin:4px 0 2px!important;
+  }
+  #synthesis .algorithm-rack #routing svg{
+    height:108px!important;
+    max-height:108px!important;
+  }
+
+  /* Toolbar preset navigation */
+  #synthesis .preset-nav-btn{
+    min-width:34px;
+    padding:6px 10px!important;
+    font-size:15px!important;
+    line-height:1;
+  }
+  #synthesis .command-bar .preset-nav-group{
+    display:contents;
+  }
+
+  /* Top-right utility cluster near Live */
+  #synthesis .command-live-tools{
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  #synthesis .toolbar-info-btn,
+  #synthesis .command-info-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:30px;
+    min-width:30px;
+    height:30px;
+    padding:0!important;
+    border-radius:6px;
+    font-weight:700;
+  }
+
+  /* Sound Character strip */
+  #synth-character > h2{
+    font-size:20px;
+  }
+  #synth-character .character-actions{
+    gap:8px;
+    align-items:center;
+  }
+  #synth-character .character-knobs{
+    grid-template-columns:repeat(6,minmax(72px,1fr))!important;
+  }
+}
+
+/* Hide removed Play button if it still exists for any reason */
+#synth-character #synthesis-play{display:none!important;}

@@ -1,0 +1,19 @@
+/* v15.5: deliberate vertical allocation; bottom Sound Character untouched. */
+@media (min-width:1101px) {
+  #synthesis.active { grid-template-rows:auto minmax(0,1fr) auto!important; }
+  #synthesis .algorithm-rack, #synthesis .parameter-rack { height:100%!important; min-height:0!important; overflow:hidden!important; }
+  #synthesis .algorithm-rack { display:flex!important; flex-direction:column!important; }
+  #synthesis .algorithm-rack #op-overview { flex:1 1 auto!important; min-height:0!important; grid-template-rows:repeat(6,minmax(0,1fr))!important; }
+  #synthesis .algorithm-rack .ndc-scope { flex:0 0 clamp(155px,21vh,210px)!important; margin-top:5px!important; background:transparent; }
+  #synthesis .algorithm-rack .ndc-scope #wave-scope,
+  #synthesis .algorithm-rack .ndc-scope #ndc-spectrum { min-height:0!important; flex:1 1 0!important; }
+  #synthesis .parameter-rack { display:grid!important; grid-template-rows:minmax(118px,auto) minmax(0,1fr)!important; }
+  #synthesis .analysis-grid { height:100%!important; min-height:0!important; grid-template-rows:repeat(2,minmax(0,1fr))!important; }
+  #synthesis .analysis-panel { min-height:0!important; overflow:hidden!important; }
+  #synthesis .analysis-panel .chart { height:clamp(88px,13.5vh,130px)!important; max-height:130px!important; }
+  #synthesis .analysis-panel .chart svg { height:100%!important; max-height:130px!important; }
+}
+@media (min-width:1101px) and (max-height:740px){
+  #synthesis .algorithm-rack .ndc-scope {flex-basis:137px!important;}
+  #synthesis .analysis-panel .chart {height:80px!important;}
+}
