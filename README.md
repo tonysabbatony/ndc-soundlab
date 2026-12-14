@@ -1,4 +1,4 @@
-# NDC SoundLab v16.1
+# NDC SoundLab v16.2
 
 Browser FM synthesis laboratory, published as a static application on GitHub Pages.
 
@@ -27,3 +27,9 @@ See [COPYING.txt](COPYING.txt), [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.tx
 ## v16.1 workspace update
 
 Drag the divider between the analysis columns or rows to resize the four graph panels. Each panel scrolls independently so controls remain reachable. Split proportions persist locally; double-click a divider or press Enter while it is focused to reset it to equal proportions. Arrow keys move a focused divider; Home/End select its limits. On smaller screens the page scrolls normally. The inactive duplicate info button beside Live has been removed. Synthesis engines and personal preset storage are unchanged.
+
+## v16.2 Character and compact directions
+
+The direction menu now contains 19 choices: Electric Piano, Organ, Pluck, Bell, Pad, Percussion, seven FM Worlds and six FM Hybrid directions. Bass and less convincing instrument simulations are hidden from the menu; internal reference templates remain available to the generators. Personal library presets are unaffected.
+
+R randomizes within the selected direction even while its dropdown has focus. Text fields retain normal text input. Character now edits the current patch deterministically: brightness, attack, decay, release, harmonicity, detune and motion. The displayed zero is the original patch; Reset Character restores that baseline. Manual patch edits or loading another patch establish a new baseline. Character positions persist across Randomize; changing direction resets them. Locks preserve the current locked values. Brightness and harmonicity require active modulators. Variation is separate and affects the next generation only. These FM controls change voice parameters, not post-processing effects.
